@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ruhi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: black;
+  color: white;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: pink;
+  color: black;
+}
+
+.gift {
+  font-size: 80px;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOUNDS -->
+<audio id="yay" src="https://www.myinstants.com/media/sounds/yay.mp3"></audio>
+<audio id="pop" src="https://www.myinstants.com/media/sounds/pop.mp3"></audio>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+  <h2>Ruhi, click to open your gift 🎁</h2>
+  <button onclick="clickGift()" id="btn">Open</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+  <div class="gift" onclick="openGift()">🎁</div>
+  <h2 id="birthday" style="display:none;">🎉 Happy Birthday Ruhi ❤️ 🎉</h2>
+
+  <div id="letter" style="display:none; font-size:18px;"></div>
+
+  <br>
+  <button id="nextBtn" onclick="nextScreen()" style="display:none;">➡ Next</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" class="screen">
+  <h1>🍫</h1>
+  <h2>Here's Your Chocolate 🍫 (real wala bhi milega 😏)</h2>
+</div>
+
+<script>
+let count = 0;
+
+let texts = [
+  "Hehe nice try 😜",
+  "Have some patience 😉",
+  "I'm here ❤️",
+  "Click it again 😏",
+  "Almost there 👀",
+  "Okay now open it 🎁"
+];
+
+function clickGift() {
+  if (count < texts.length) {
+    document.getElementById("btn").innerText = texts[count];
+    count++;
+  } else {
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+  }
+}
+
+function openGift() {
+  document.getElementById("birthday").style.display = "block";
+
+  // Sounds
+  document.getElementById("yay").play();
+  document.getElementById("pop").play();
+
+  // Background music
+  document.getElementById("music").play();
+
+  typeLetter();
+
+  setTimeout(() => {
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }, 9000);
+
+  startHearts();
+}
+
+let text = "Happy Birthday, Ruhi ❤️\n\nTime has passed so quickly… and just like that, we’ve completed 2 beautiful years together. Now we’re even the same age, and somehow that makes me feel even more deeply connected to you.\n\nI promise I’ll truly try to make this birthday the best one for you. And you don’t need to take any stress about exams at all \"mai hu na tumhare sath 🫰\"\n\nJust enjoy your day to the fullest, and don’t forget to give me a bite of your cake after your mom and dad (virtually 😂).\n\nLove you ❤️";
+
+let i = 0;
+
+function typeLetter() {
+  document.getElementById("letter").style.display = "block";
+  let speed = 40;
+
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("letter").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+
+  typing();
+}
+
+function startHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+
+function nextScreen() {
+  document.getElementById("screen2").classList.remove("active");
+  document.getElementById("screen3").classList.add("active");
+}
+</script>
+
+</body>
+</html>
